@@ -11,7 +11,7 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    model_name = "facebook/nllb-200-distilled-1.3B"
+    model_name = model_name = "facebook/nllb-200-distilled-600M"
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = M2M100ForConditionalGeneration.from_pretrained(
         model_name, torch_dtype=torch.float32
@@ -29,7 +29,7 @@ def translate_chunk(text, src_lang, tgt_lang, tokenizer, model):
             **inputs,
             forced_bos_token_id=tokenizer.convert_tokens_to_ids(tgt_lang),
             max_length=1024,
-            num_beams=4,
+            num_beams=2,
             no_repeat_ngram_size=3,
         )
     return tokenizer.batch_decode(generated_tokens, skip_special_tokens=True)[0]
@@ -39,6 +39,7 @@ def polish_academic_formatting(text):
     text = re.sub(r"\s+([.,;:?!])", r"\1", text)
     text = re.sub(r"([.,;:?!])([^\s\d\"”\)])", r"\1 \2", text)
     text = re.sub(r"\s{2,}", " ", text)
+    text = re.sub(r"(\w+)-\s+(\w+)", r"\1\2", text)
     return text.strip()
 
 
