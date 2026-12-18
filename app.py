@@ -1,7 +1,7 @@
 import re
 import streamlit as st
 import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+from transformers import AutoTokenizer, M2M100ForConditionalGeneration
 
 st.set_page_config(
     page_title="Academic Text Restructurer",
@@ -13,7 +13,7 @@ st.set_page_config(
 def load_model():
     model_name = "facebook/nllb-200-distilled-1.3B"
     tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForSeq2SeqLM.from_pretrained(
+    model = M2M100ForConditionalGeneration.from_pretrained(
         model_name, torch_dtype=torch.float32
     )
     return tokenizer, model
